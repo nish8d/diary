@@ -1,0 +1,27 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Diary Entries for {{ date|date:"M d, Y" }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>Diary Entries for {{ date|date:"F d, Y" }}</h1>
+        <a href="{% url 'diary_calendar' %}?year={{ date|date:'Y' }}&month={{ date|date:'m' }}" class="btn btn-outline-primary mb-3">&larr; Back to Calendar</a>
+        <a href="{% url 'diary_create' %}?date={{ date|date:'Y-m-d' }}" class="btn btn-primary mb-3">Add Entry for This Date</a>
+        {% for entry in entries %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ entry.title }}</h5>
+                    <p class="card-text">{{ entry.content|truncatechars:200 }}</p>
+                    <p class="card-text"><small class="text-muted">Created: {{ entry.created_at|date:"M d, Y H:i" }}</small></p>
+                    <a href="{% url 'diary_detail' entry.pk %}" class="btn btn-outline-primary btn-sm">Read More</a>
+                    <a href="{% url 'diary_update' entry.pk %}" class="btn btn-outline-secondary btn-sm">Edit</a>
+                    <a href="{% url 'diary_delete' entry.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No diary entries for this date. <a href="{% url 'diary_create' %}?date={{ date|date:'Y-m-d' }}">Create a new entry</a> for this date.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

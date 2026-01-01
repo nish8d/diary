@@ -1,0 +1,53 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h1 class="text-center mb-4"><i class="fas fa-edit me-3"></i>Edit Profile</h1>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <h4>User Information</h4>
+                    <div class="mb-3">
+                        <label for="{{ user_form.username.id_for_label }}" class="form-label">Username</label>
+                        {{ user_form.username }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ user_form.email.id_for_label }}" class="form-label">Email</label>
+                        {{ user_form.email }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ user_form.first_name.id_for_label }}" class="form-label">First Name</label>
+                        {{ user_form.first_name }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ user_form.last_name.id_for_label }}" class="form-label">Last Name</label>
+                        {{ user_form.last_name }}
+                    </div>
+                    <h4 class="mt-4">Profile Information</h4>
+                    <div class="mb-3">
+                        <label for="{{ profile_form.profile_picture.id_for_label }}" class="form-label">Profile Picture</label>
+                        {{ profile_form.profile_picture }}
+                        {% if profile.profile_picture %}
+                            <small class="form-text text-muted">Current: <a href="{{ profile.profile_picture.url }}" target="_blank">View</a></small>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ profile_form.bio.id_for_label }}" class="form-label">Bio</label>
+                        {{ profile_form.bio }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Changes
+                    </button>
+                    <a href="{% url 'profile' %}" class="btn btn-secondary ms-2">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
